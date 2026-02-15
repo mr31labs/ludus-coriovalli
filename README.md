@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# Ludus Coriovalli AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web implementation of the ancient Roman game **Ludus Coriovalli**, featuring a single-player mode against an AI opponent.
 
-Currently, two official plugins are available:
+## History
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Ludus Coriovalli** is a newly reconstructed ancient Roman board game, whose rules have been illuminated by modern artificial intelligence. The game board was discovered on a limestone slab in **Heerlen, Netherlands** (the ancient Roman settlement of *Coriovallum*), dating back to **AD 250–476**.
 
-## React Compiler
+For decades, the specific rules of the game remained a mystery. In 2026, archaeologist **Walter Crist** and his team used the AI-driven *Ludii* game system to analyze the wear patterns on the original stone artifact. By simulating thousands of games with varying rule sets and comparing the resulting wear to the physical abrasions on the stone, they identified the most likely ruleset: an asymmetric "blocking game" similar to the "Fox and Geese" family.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This discovery pushes back the known history of such asymmetrical blocking games in Europe by several centuries, revealing a pastime that amused Roman soldiers and civilians nearly two millennia ago.
 
-## Expanding the ESLint configuration
+## The Game
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Ludus Coriovalli** is an asymmetric strategy game for two sides:
+*   **The Dogs (Canes)**: 4 pieces, controlled by one player.
+*   **The Hares (Lepores)**: 2 pieces, controlled by the opponent.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Objective
+*   **Dogs**: The goal is to **block** the Hares so they have no valid moves left.
+*   **Hares**: The goal is to **survive** as long as possible. In this implementation, the game tracks the number of moves the Hares survive.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Rules
+1.  **Map**: The board is a specific grid of lines and intersections.
+2.  **Movement**: Players take turns moving one piece to an adjacent empty point along a line.
+3.  **Capture**: There is no capturing or jumping. Strategic blocking is the only weapon.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## What to Expect in this App
+
+This application provides a fully interactive version of the game:
+*   **Single Player vs AI**: Challenge a computer opponent powered by a Minimax algorithm with Alpha-Beta pruning.
+*   **Play as Both Sides**: You can choose to play as the Dogs (trying to trap) or the Hares (trying to escape).
+*   **Authentic Atmosphere**: The UI is designed to replicate the look and feel of the original Roman limestone tablet, with sound-design inspired visuals.
+*   **Move History**: The game tracks the number of moves to measure the Hares' survival time.
+
+## How to Run
+
+### Prerequisites
+*   Node.js installed on your machine.
+
+### Installation
+1.  Clone the repository:
+    ```bash
+    git clone git@github.com:mr31labs/ludus-coriovalli.git
+    cd ludus-coriovalli
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+
+### Running Locally
+To start the development server:
+```bash
+npm run dev
 ```
+Open your browser and navigate to the URL shown (usually `http://localhost:5173`).
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Building for Production
+To create a production build:
+```bash
+npm run build
 ```
+The output will be in the `dist/` directory.
+
+---
+*Based on research by W. Crist et al., published in Antiquity (2026).*
