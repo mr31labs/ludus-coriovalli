@@ -1,0 +1,61 @@
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+}
+
+.header {
+    width: 100%;
+    text-align: center;
+    padding: 2rem 1rem 0.8rem;
+}
+
+.header::after {
+    content: '';
+    display: block;
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0.8rem auto 0;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(196, 168, 85, 0.3), 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone-dark);
+    margin-top: 0.2rem;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--stone-shadow);
+    font-size: 0.7rem;
+    font-style: italic;
+    margin-top: 2rem;
+}

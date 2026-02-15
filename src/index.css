@@ -1,0 +1,37 @@
+:root {
+  --stone-light: #e8dcc8;
+  --stone-mid: #d4c4a8;
+  --stone-dark: #b8a88c;
+  --stone-shadow: #8a7a62;
+  --groove: #7a6a52;
+  --groove-deep: #5c4e3a;
+  --dog-glow: #4a9adc;
+  --hare-glow: #d45a2a;
+  --gold: #c4a855;
+  --gold-dark: #8a7a3a;
+  --text-dark: #3a3020;
+  --bg-dark: #2a2218;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--text-dark);
+  background: var(--bg-dark);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, #3a2e1e 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, #2e2418 0%, transparent 60%),
+    linear-gradient(180deg, #33281a, #1e1810, #2a2018);
+  z-index: -1;
+}

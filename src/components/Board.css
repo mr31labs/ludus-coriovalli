@@ -1,0 +1,172 @@
+.board-wrap {
+    position: relative;
+    padding: 1.5rem 2rem;
+    background:
+        linear-gradient(135deg, rgba(196, 168, 85, 0.08) 0%, transparent 50%),
+        rgba(20, 16, 10, 0.5);
+    border: 1px solid rgba(196, 168, 85, 0.18);
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(196, 168, 85, 0.08);
+    margin: 1rem auto;
+    user-select: none;
+}
+
+.stone {
+    position: relative;
+    width: clamp(310px, 80vw, 560px);
+    height: clamp(240px, 60vw, 400px);
+    border-radius: 14px 16px 12px 15px;
+    background:
+        radial-gradient(ellipse at 35% 25%, #efe3cc, transparent 65%),
+        radial-gradient(ellipse at 72% 72%, #ddd0b4, transparent 55%),
+        radial-gradient(ellipse at 18% 75%, #d8c8aa, transparent 45%),
+        linear-gradient(160deg, #e8dcc8 0%, #d8c8a8 40%, #cbb898 70%, #d0c0a0 100%);
+    box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.18),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.12),
+        0 4px 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.stone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(73deg, transparent 28%, rgba(180, 160, 120, 0.12) 28.4%, transparent 28.8%),
+        linear-gradient(152deg, transparent 52%, rgba(140, 120, 80, 0.08) 52.3%, transparent 52.6%);
+    pointer-events: none;
+    z-index: 5;
+    border-radius: inherit;
+}
+
+.stone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+        inset 3px 3px 10px rgba(0, 0, 0, 0.14),
+        inset -2px -2px 8px rgba(255, 245, 220, 0.12);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.board-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* SVG Elements */
+.groove-shadow {
+    stroke: rgba(80, 64, 42, 0.3);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.groove-main {
+    stroke: rgba(100, 82, 54, 0.65);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+}
+
+.groove-light {
+    stroke: rgba(220, 210, 190, 0.2);
+    stroke-width: 0.3;
+    stroke-linecap: round;
+}
+
+.intersection-dot {
+    fill: rgba(90, 75, 55, 0.3);
+}
+
+/* Interaction Points */
+.point {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.point.valid-target::before {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px dashed var(--gold);
+    animation: tpulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tpulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(1.15);
+    }
+}
+
+.point.selected::after {
+    content: '';
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    animation: sring 1.2s ease-in-out infinite;
+}
+
+@keyframes sring {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+.wear {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+@media (max-width: 500px) {
+    .stone {
+        width: 92vw;
+        height: 72vw;
+    }
+
+    .point {
+        width: 48px;
+        height: 48px;
+    }
+}
